@@ -263,7 +263,7 @@ export const projects: Project[] = [
             "React (Vite) frontend on Vercel → ASP.NET Core 9 Web API on Azure App Service (N-Tier + Repository Pattern) → Azure SQL via EF Core. Auth via ASP.NET Identity + JWT, real-time via SignalR, CI/CD through GitHub Actions.",
         liveUrl: "https://skill-square.vercel.app/",
         apiDocsUrl:
-            "https://skill-square-api-egdtcsapcnegb6cs.austriaeast-01.azurewebsites.net/index.html",
+            "https://skill-square-api.runasp.net/index.html",
         accent: "#5cc8ff",
         image: "/projects/skillsquare.webp",
         detailImage: "/projects/skillsquare-detail.webp",
@@ -302,7 +302,7 @@ export const projects: Project[] = [
         architecture:
             "Client / Swagger UI → Microsoft Azure App Service (ASP.NET Core 9 Controllers) → Repository Pattern & Business Layer → Entity Framework Core → Azure SQL Database | SignalR Hub for WebSockets.",
         liveUrl:
-            "https://skill-square-api-egdtcsapcnegb6cs.austriaeast-01.azurewebsites.net/index.html",
+            "https://skill-square-api.runasp.net/index.html",
         repoUrl: "https://github.com/dw-dash-codes/SkillSquareWebAPI-Project",
         accent: "#512bd4",
         image: "/projects/backend-api.webp",
