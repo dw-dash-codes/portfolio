@@ -1,5 +1,6 @@
 import { useState, useRef } from "react";
 import emailjs from "@emailjs/browser";
+import { profile } from "@/data/content";
 
 export default function ContactForm() {
   const formRef = useRef<HTMLFormElement>(null);
@@ -25,13 +26,10 @@ export default function ContactForm() {
       publicKey !== "your_public_key_here";
 
     if (!isConfigured) {
-      console.warn(
-        "EmailJS is running in Demo Mode. To send actual emails, configure VITE_EMAILJS_SERVICE_ID, VITE_EMAILJS_TEMPLATE_ID, and VITE_EMAILJS_PUBLIC_KEY in your .env file."
-      );
-      setTimeout(() => {
-        setStatus("success");
-        formRef.current?.reset();
-      }, 1500);
+      // Never claim a message was sent when nothing left the browser.
+      console.warn("Contact form: the VITE_EMAILJS_* variables are not set, so nothing was sent.");
+      setStatus("error");
+      setErrorMessage(`The form is not available right now. Please email ${profile.email} instead.`);
       return;
     }
 
@@ -84,7 +82,7 @@ export default function ContactForm() {
   return (
     <form ref={formRef} onSubmit={handleSubmit} className="space-y-6">
       {status === "error" && (
-        <div className="border border-red-500/20 bg-red-500/10 p-4 font-mono text-xs text-red-400">
+        <div role="alert" className="border border-red-500/20 bg-red-500/10 p-4 font-mono text-xs text-red-400">
           <p className="font-bold uppercase tracking-wider mb-1">Send Failure</p>
           <p>{errorMessage}</p>
           <button
@@ -98,11 +96,12 @@ export default function ContactForm() {
       )}
 
       <div>
-        <label className="block font-mono text-[10px] uppercase tracking-widest text-muted mb-1">
+        <label htmlFor="user_name" className="block font-mono text-[10px] uppercase tracking-widest text-muted mb-1">
           Your Name *
         </label>
         <input
           type="text"
+          id="user_name"
           name="user_name"
           required
           placeholder="Enter Your name here..."
@@ -111,11 +110,12 @@ export default function ContactForm() {
       </div>
 
       <div>
-        <label className="block font-mono text-[10px] uppercase tracking-widest text-muted mb-1">
+        <label htmlFor="user_email" className="block font-mono text-[10px] uppercase tracking-widest text-muted mb-1">
           Your Email *
         </label>
         <input
           type="email"
+          id="user_email"
           name="user_email"
           required
           placeholder="Enter your email here..."
@@ -124,11 +124,12 @@ export default function ContactForm() {
       </div>
 
       <div>
-        <label className="block font-mono text-[10px] uppercase tracking-widest text-muted mb-1">
+        <label htmlFor="subject" className="block font-mono text-[10px] uppercase tracking-widest text-muted mb-1">
           Subject
         </label>
         <input
           type="text"
+          id="subject"
           name="subject"
           placeholder="Enter subject here..."
           className="w-full border-b border-line bg-transparent py-3 font-mono text-sm text-ink placeholder:text-muted/40 outline-none transition-colors focus:border-accent"
@@ -136,10 +137,11 @@ export default function ContactForm() {
       </div>
 
       <div>
-        <label className="block font-mono text-[10px] uppercase tracking-widest text-muted mb-1">
+        <label htmlFor="message" className="block font-mono text-[10px] uppercase tracking-widest text-muted mb-1">
           Your Message *
         </label>
         <textarea
+          id="message"
           name="message"
           required
           rows={4}

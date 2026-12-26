@@ -69,3 +69,49 @@ html.lenis body {
         transition-duration: 0.001ms !important;
     }
 }
+
+/* A pulse of light running along the lines of the architecture diagram. */
+.flow::after {
+    content: "";
+    position: absolute;
+    left: -2px;
+    top: 0;
+    width: 5px;
+    height: 5px;
+    background: #d4ff3f;
+    box-shadow: 0 0 12px 2px rgba(212, 255, 63, 0.7);
+    animation: flow-down 1.6s linear infinite;
+}
+@keyframes flow-down {
+    to {
+        top: 100%;
+    }
+}
+@media (min-width: 1024px) {
+    .flow::after {
+        top: -2px;
+        left: 0;
+        animation-name: flow-right;
+    }
+}
+/* A lime pulse running down the line under "Scroll to explore". */
+.scroll-cue::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #d4ff3f;
+    animation: scroll-cue 1.8s cubic-bezier(0.6, 0, 0.3, 1) infinite;
+}
+@keyframes scroll-cue {
+    from {
+        transform: translateY(-100%);
+    }
+    to {
+        transform: translateY(100%);
+    }
+}
+@keyframes flow-right {
+    to {
+        left: 100%;
+    }
+}

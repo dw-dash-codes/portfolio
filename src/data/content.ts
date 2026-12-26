@@ -1,3 +1,5 @@
+import type { ShapeName } from "@/world/shapes";
+
 export interface Profile {
     name: string;
     firstName: string;
@@ -10,6 +12,8 @@ export interface Profile {
     linkedin: string;
     tagline: string;
     bio: string[];
+    /** The two halves of the work, side by side in About. */
+    crafts: { title: string; detail: string }[];
 }
 
 export const profile: Profile = {
@@ -25,35 +29,20 @@ export const profile: Profile = {
     tagline:
         "I build and ship production-ready full-stack applications — from modern React & MERN architectures to scalable ASP.NET Core APIs and cloud deployments.",
     bio: [
-        "I'm a Full Stack Developer skilled in building end-to-end web applications with React.js, Node.js, Express.js, MongoDB Atlas, and ASP.NET Core, with hands-on experience converting Figma mockups into pixel-perfect UIs and deploying production-ready systems.",
-        "I work comfortably across the stack with MERN and .NET architectures, RESTful API engineering, JWT authentication, Role-Based Authorization, real-time communication, and CI/CD pipelines.",
-        "I have a solid foundation in Data Structures, Algorithms, and OOP (C#, JavaScript/TypeScript, C++), and I'm currently pursuing a BS in Computer Science while growing as a developer.",
+        "I'm a Full Stack Developer and Graphic Designer. I design how a product looks, then build the software that runs it.",
+        "I have a solid foundation in Data Structures, Algorithms, and OOP (C#, JavaScript, C++), and I'm currently pursuing a BS in Computer Science while growing as a developer and designer.",
+    ],
+    crafts: [
+        {
+            title: "Web development",
+            detail: "End-to-end web applications with React.js, Node.js, Express.js, MongoDB Atlas, and ASP.NET Core. That covers RESTful APIs, JWT authentication, role-based authorization, real-time communication, CI/CD pipelines, and production deployment.",
+        },
+        {
+            title: "Graphic design",
+            detail: "More than a year of freelance work with international clients. I design logos, brand identities, cards, banners, and illustrations in Illustrator, Photoshop, Figma, and Canva. It is also why my UIs stay pixel-perfect to the mockup.",
+        },
     ],
 };
-
-export interface StatItem {
-    value: string;
-    label: string;
-}
-
-export const stats: StatItem[] = [
-    {
-        value: "4+",
-        label: "Shipped Projects",
-    },
-    {
-        value: "10+",
-        label: "Azure Deployments",
-    },
-    {
-        value: "2",
-        label: "Certifications",
-    },
-    {
-        value: "∞",
-        label: "Cups of Chai",
-    },
-];
 
 export interface SkillCategory {
     category: string;
@@ -114,6 +103,10 @@ export const skills: SkillCategory[] = [
         category: "Languages & CS Fundamentals",
         items: ["JavaScript", "C#", "Python", "C++", "SQL", "DSA", "OOP"],
     },
+    {
+        category: "Design",
+        items: ["Adobe Illustrator", "Adobe Photoshop", "Figma", "Canva"],
+    },
 ];
 
 export interface ExperienceItem {
@@ -123,11 +116,13 @@ export interface ExperienceItem {
     location?: string;
     points: string[];
     tech?: string[];
+    /** Design role: shows the pen-tool form, and designWork once it has pieces. */
+    design?: boolean;
 }
 
 export const workExperience: ExperienceItem[] = [
     {
-        period: "May 2026 — Present",
+        period: "July 2026 — September 2026",
         role: "Full Stack Developer Intern",
         company: "Neusoftix (SMC-PVT) LTD",
         location: "Islamabad / Rawalpindi, Pakistan",
@@ -145,6 +140,110 @@ export const workExperience: ExperienceItem[] = [
             "Figma",
             "HTML5",
             "CSS3",
+        ],
+    },
+    {
+        period: "2025 — Present",
+        role: "Graphic Designer",
+        company: "Freelance",
+        points: [
+            "Working with international clients for more than a year, designing around what each of them needs.",
+            "Handling logos, brand identities, cards, banners, and illustrations from the first brief to the final files.",
+            "Talking to clients directly, presenting the design, and refining it on their feedback.",
+        ],
+        tech: ["Adobe Illustrator", "Adobe Photoshop", "Figma", "Canva"],
+        design: true,
+    },
+];
+
+/**
+ * Graphic design pieces cleared by the client. Put the image in
+ * public/design/ and add an entry here; it appears under the design role.
+ */
+export interface DesignPiece {
+    title: string;
+    image: string;
+}
+
+export const designWork: DesignPiece[] = [];
+
+export interface Service {
+    name: string;
+    detail: string;
+}
+
+/** Both service lists: remove or reorder freely; the section adjusts itself. */
+export const devServices: Service[] = [
+    { name: "Web applications", detail: "Complete products with accounts, roles, dashboards and live updates." },
+    { name: "Frontend", detail: "Fast, responsive React interfaces that match the design file." },
+    { name: "Backend & APIs", detail: "REST APIs in Node.js or ASP.NET Core, with JWT login and role-based access." },
+    { name: "Databases", detail: "MongoDB, SQL Server or Azure SQL, modelled around how the product is used." },
+    { name: "Mobile apps", detail: "React Native and Expo apps that share one codebase." },
+    { name: "AI features", detail: "Document Q&A and natural-language input, built on the Gemini API." },
+    { name: "Deployment", detail: "Hosting on Azure and Vercel, with GitHub Actions shipping every change." },
+];
+
+export const designServices: Service[] = [
+    { name: "Logo design", detail: "A mark that still reads at favicon size and works in one colour." },
+    { name: "Brand identity", detail: "Logo, colours, type and usage rules that hold together everywhere." },
+    { name: "Business cards", detail: "Print-ready cards with clear hierarchy, bleed and safe margins." },
+    { name: "Banners", detail: "Web, social and print banners built around one message." },
+    { name: "Redesign", detail: "An existing logo, layout or screen, rebuilt without losing what people recognise." },
+    { name: "Illustration", detail: "Custom vector artwork and icons drawn for the project." },
+    { name: "Mockups", detail: "Your design on real products and screens, ready to present." },
+    { name: "Social media posts", detail: "Post and story templates that stay on brand." },
+    { name: "Posters & flyers", detail: "Event and promo layouts that read from a distance." },
+    { name: "Packaging", detail: "Labels and boxes, from dieline to finished artwork." },
+];
+
+export interface Tool {
+    short: string;
+    name: string;
+    use: string;
+}
+
+export const devTools: Tool[] = [
+    { short: "Re", name: "React & React Native", use: "Web and mobile interfaces" },
+    { short: "No", name: "Node.js & Express", use: "APIs, real-time features" },
+    { short: "C#", name: "ASP.NET Core", use: "Layered, secure backends" },
+    { short: "Db", name: "MongoDB & SQL Server", use: "Data models, queries" },
+];
+
+export const designTools: Tool[] = [
+    { short: "Ai", name: "Adobe Illustrator", use: "Logos, vectors, illustration" },
+    { short: "Ps", name: "Adobe Photoshop", use: "Retouching, mockups, banners" },
+    { short: "Fg", name: "Figma", use: "UI design, prototypes" },
+    { short: "Cv", name: "Canva", use: "Social posts, client templates" },
+];
+
+export interface Contribution {
+    project: string;
+    projectUrl: string;
+    about: string;
+    title: string;
+    number: number;
+    url: string;
+    issue: number;
+    issueUrl: string;
+    merged: string;
+    points: string[];
+}
+
+export const contributions: Contribution[] = [
+    {
+        project: "amponce/archive-movie-browser",
+        projectUrl: "https://github.com/amponce/archive-movie-browser",
+        about: "Movie browser and player for archive.org",
+        title: "Extract TitleCover component and use it in list, related and detail views",
+        number: 54,
+        url: "https://github.com/amponce/archive-movie-browser/pull/54",
+        issue: 38,
+        issueUrl: "https://github.com/amponce/archive-movie-browser/issues/38",
+        merged: "Sep 20, 2026",
+        points: [
+            "Films without a poster showed a raw video frame in list view and on the detail page.",
+            "Moved the grid view's fallback into one reusable React component with three sizes, then used it in all of those views.",
+            "The maintainer reviewed it, asked for changes, and merged it.",
         ],
     },
 ];
@@ -198,6 +297,8 @@ export interface Project {
     linkedinPostUrl?: string;
     videoUrl?: string;
     accent: string;
+    /** The form the 3D voxels assemble into on the project page. */
+    shape: ShapeName;
     image?: string;
     detailImage?: string;
 }
@@ -227,6 +328,7 @@ export const projects: Project[] = [
         liveUrl: "https://parent-genius-theta.vercel.app/home",
         repoUrl: "https://github.com/dw-dash-codes/parentGenius.git",
         accent: "#f5a623",
+        shape: "house",
         image: "/projects/parentGenius.webp",
         detailImage: "/projects/parentGenius.webp",
     },
@@ -265,6 +367,7 @@ export const projects: Project[] = [
         apiDocsUrl:
             "https://skill-square-api.runasp.net/index.html",
         accent: "#5cc8ff",
+        shape: "nodes",
         image: "/projects/skillsquare.webp",
         detailImage: "/projects/skillsquare-detail.webp",
     },
@@ -305,6 +408,7 @@ export const projects: Project[] = [
             "https://skill-square-api.runasp.net/index.html",
         repoUrl: "https://github.com/dw-dash-codes/SkillSquareWebAPI-Project",
         accent: "#512bd4",
+        shape: "code",
         image: "/projects/backend-api.webp",
         detailImage: "/projects/backend-api-detailed.webp",
     },
@@ -342,6 +446,7 @@ export const projects: Project[] = [
         linkedinPostUrl:
             "https://www.linkedin.com/posts/danish-waheed-3995aa296_dotnet-reactjs-azure-share-7480213565065461760--1O5/",
         accent: "#d4ff3f",
+        shape: "doc",
         image: "/projects/docket.webp",
         detailImage: "/projects/docket-detail.webp",
     },
@@ -353,7 +458,6 @@ export const projects: Project[] = [
         role: "Hackathon — Google Developer Group (Vibe Coding)",
         tech: [
             "React Native (Expo)",
-            "TypeScript",
             "Node.js",
             "Express",
             "Google Gemini 2.5 Flash",
@@ -376,6 +480,7 @@ export const projects: Project[] = [
             "React Native (Expo) mobile client → Node.js/Express REST API on Render → Google Gemini 2.5 Flash (@google/genai) for a 7-stage multi-agent orchestration pipeline, with Google Maps API for location services.",
         repoUrl: "https://github.com/dw-dash-codes/ServeAi.git",
         accent: "#ff7a5c",
+        shape: "pin",
         image: "/projects/serveai-detail.webp",
         detailImage: "/projects/serveai.webp",
     },

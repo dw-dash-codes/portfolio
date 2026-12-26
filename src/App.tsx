@@ -6,6 +6,7 @@ import ProjectDetail from "@/pages/ProjectDetail";
 import SmoothScroll from "@/components/SmoothScroll";
 import Cursor from "@/components/Cursor";
 import Loader from "@/components/Loader";
+import World from "@/components/World";
 import { projects } from "@/data/content";
 
 export default function App() {
@@ -27,6 +28,7 @@ export default function App() {
     <BrowserRouter>
       <Loader />
       <SmoothScroll />
+      <World />
       <Cursor />
       <Routes>
         <Route path="/" element={<Home />} />

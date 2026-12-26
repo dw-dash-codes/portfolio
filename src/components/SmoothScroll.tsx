@@ -11,15 +11,23 @@ export function scrollToTop(immediate = true) {
   }
 }
 
+const NAV_OFFSET = -70;
+
+export function scrollToY(y: number) {
+  if (lenisInstance) lenisInstance.scrollTo(y);
+  else window.scrollTo(0, y);
+}
+
 export default function SmoothScroll() {
   const lenisRef = useRef<Lenis | null>(null);
   const location = useLocation();
 
   useEffect(() => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const lenis = new Lenis({
       duration: 1.15,
       easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
+      smoothWheel: !reduced,
     });
     lenisRef.current = lenis;
     lenisInstance = lenis;
@@ -40,7 +48,7 @@ export default function SmoothScroll() {
       const el = document.querySelector(id);
       if (el) {
         e.preventDefault();
-        lenis.scrollTo(el as HTMLElement, { offset: -70 });
+        lenis.scrollTo(el as HTMLElement, { offset: NAV_OFFSET });
       }
     };
     document.addEventListener("click", handleAnchor);
@@ -60,7 +68,9 @@ export default function SmoothScroll() {
       const timer = setTimeout(() => {
         const el = document.querySelector(location.hash);
         if (el) {
-          lenisRef.current?.scrollTo(el as HTMLElement, { offset: -70 });
+          // Lenis still holds the previous route's height, which would clamp us short.
+          lenisRef.current?.resize();
+          lenisRef.current?.scrollTo(el as HTMLElement, { offset: NAV_OFFSET, immediate: true });
         }
       }, 100);
       return () => clearTimeout(timer);

@@ -27,8 +27,9 @@ export default function Cursor() {
       }
     };
 
-    const hoverOn = () => ring.classList.add("cursor-grow");
-    const hoverOff = () => ring.classList.remove("cursor-grow");
+    // Delegated, so links added after mount (other routes, chapters) work too.
+    const over = (e: MouseEvent) =>
+      ring.classList.toggle("cursor-grow", !!(e.target as Element).closest?.("a, button"));
 
     let rafId: number;
     const loop = () => {
@@ -40,19 +41,12 @@ export default function Cursor() {
     rafId = requestAnimationFrame(loop);
 
     window.addEventListener("mousemove", move);
-    const interactive = document.querySelectorAll("a, button");
-    interactive.forEach((el) => {
-      el.addEventListener("mouseenter", hoverOn);
-      el.addEventListener("mouseleave", hoverOff);
-    });
+    document.addEventListener("mouseover", over);
 
     return () => {
       cancelAnimationFrame(rafId);
       window.removeEventListener("mousemove", move);
-      interactive.forEach((el) => {
-        el.removeEventListener("mouseenter", hoverOn);
-        el.removeEventListener("mouseleave", hoverOff);
-      });
+      document.removeEventListener("mouseover", over);
     };
   }, []);
 

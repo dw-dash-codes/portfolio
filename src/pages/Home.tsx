@@ -1,8 +1,9 @@
 import Navbar from "@/components/Navbar";
+import ScrollGuide from "@/components/ScrollGuide";
 import Hero from "@/components/Hero";
-import Stats from "@/components/Stats";
 import Experience from "@/components/Experience";
 import Work from "@/components/Work";
+import Services from "@/components/Services";
 import About from "@/components/About";
 import Stack from "@/components/Stack";
 import Education from "@/components/Education";
@@ -12,11 +13,12 @@ export default function Home() {
   return (
     <>
       <Navbar />
+      <ScrollGuide />
       <main>
         <Hero />
-        <Stats />
         <Experience />
         <Work />
+        <Services />
         <About />
         <Stack />
         <Education />

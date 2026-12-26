@@ -1,39 +1,34 @@
 import { education } from "@/data/content";
 import Reveal from "./Reveal";
+import SectionHeading from "./SectionHeading";
 
 export default function Education() {
   return (
-    <section id="education" className="px-5 py-24 md:px-8">
+    <section
+      id="education"
+      data-shape="stairs"
+      data-side="right"
+      data-lift="0.5"
+      data-scale="0.85"
+      data-dim="0.6"
+      className="px-5 py-24 md:px-8"
+    >
       <div className="mx-auto max-w-7xl">
-        <Reveal>
-          <p className="font-mono text-xs uppercase tracking-[0.25em] text-accent">
-            [ 05 ] Education & Certifications
-          </p>
-          <h2 className="display mt-3 text-6xl text-ink md:text-8xl">
-            Journey
-          </h2>
-        </Reveal>
-
-        <div className="mt-14">
+        <SectionHeading num="06" label="Education & Certifications" title="Journey" />
+        <ol className="mt-14 grid gap-4 lg:grid-cols-3">
           {education.map((item, i) => (
-            <Reveal key={i} delay={i * 0.08}>
-              <div className="grid gap-2 border-t border-line py-8 md:grid-cols-[200px_1fr] md:gap-10">
-                <span className="font-mono text-sm text-accent">
-                  {item.period}
-                </span>
-                <div>
-                  <h3 className="text-2xl font-semibold text-ink">
-                    {item.title}
-                  </h3>
-                  <p className="mt-1 font-mono text-sm text-muted">
-                    {item.org}
-                  </p>
-                  <p className="mt-3 max-w-2xl text-muted">{item.detail}</p>
+            <li key={item.title}>
+              <Reveal delay={i * 0.08} className="h-full">
+                <div className="h-full border border-line bg-base/90 p-7 transition-colors duration-300 hover:border-accent">
+                  <span className="font-mono text-sm text-accent">{item.period}</span>
+                  <h3 className="mt-6 text-2xl font-semibold leading-snug text-ink">{item.title}</h3>
+                  <p className="mt-2 font-mono text-sm text-muted">{item.org}</p>
+                  <p className="mt-4 leading-relaxed text-ink/70">{item.detail}</p>
                 </div>
-              </div>
-            </Reveal>
+              </Reveal>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );

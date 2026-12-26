@@ -2,16 +2,9 @@ import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { profile } from "@/data/content";
+import { navLinks as links } from "@/data/sections";
+import Scramble from "./Scramble";
 
-const links = [
-  { label: "Home", href: "#top", num: "01" },
-  { label: "Experience", href: "#experience", num: "02" },
-  { label: "Work", href: "#work", num: "03" },
-  { label: "About", href: "#about", num: "04" },
-  { label: "Stack", href: "#stack", num: "05" },
-  { label: "Education", href: "#education", num: "06" },
-  { label: "Contact", href: "#contact", num: "07" },
-];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -59,7 +52,7 @@ export default function Navbar() {
           : "bg-transparent"
       }`}
     >
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 md:px-8">
+      <nav className="mx-auto flex max-w-[1500px] items-center justify-between px-5 py-4 md:px-8">
         {/* Brand Logo */}
         <Link
           to="/"
@@ -71,22 +64,22 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop Navigation Links */}
-        <ul className="hidden gap-8 md:flex">
+        <ul className="hidden gap-2 lg:flex">
           {links.map((l) => (
             <li key={l.href}>
               {isHome ? (
                 <a
                   href={l.href}
-                  className="font-mono text-xs uppercase tracking-widest text-muted transition-colors hover:text-accent"
+                  className="rounded-full border border-ink/25 whitespace-nowrap bg-base/40 px-4 py-1.5 font-mono text-[11px] uppercase tracking-wider text-ink transition-colors hover:border-accent hover:text-accent"
                 >
-                  {l.label}
+                  <Scramble text={l.label} on="hover" />
                 </a>
               ) : (
                 <Link
                   to={`/${l.href}`}
-                  className="font-mono text-xs uppercase tracking-widest text-muted transition-colors hover:text-accent"
+                  className="rounded-full border border-ink/25 whitespace-nowrap bg-base/40 px-4 py-1.5 font-mono text-[11px] uppercase tracking-wider text-ink transition-colors hover:border-accent hover:text-accent"
                 >
-                  {l.label}
+                  <Scramble text={l.label} on="hover" />
                 </Link>
               )}
             </li>
@@ -99,7 +92,7 @@ export default function Navbar() {
             <a
               href="#contact"
               onClick={() => setMobileOpen(false)}
-              className="border border-accent px-4 py-1.5 font-mono text-xs uppercase tracking-widest text-accent transition-colors hover:bg-accent hover:text-base"
+              className="rounded-full border border-accent px-4 py-1.5 font-mono text-xs uppercase tracking-widest text-accent transition-colors hover:bg-accent hover:text-base"
             >
               Hire me
             </a>
@@ -107,7 +100,7 @@ export default function Navbar() {
             <Link
               to="/#contact"
               onClick={() => setMobileOpen(false)}
-              className="border border-accent px-4 py-1.5 font-mono text-xs uppercase tracking-widest text-accent transition-colors hover:bg-accent hover:text-base"
+              className="rounded-full border border-accent px-4 py-1.5 font-mono text-xs uppercase tracking-widest text-accent transition-colors hover:bg-accent hover:text-base"
             >
               Hire me
             </Link>
@@ -119,7 +112,7 @@ export default function Navbar() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label="Toggle navigation menu"
             aria-expanded={mobileOpen}
-            className="flex h-9 w-9 items-center justify-center border border-line text-ink transition-colors hover:border-accent hover:text-accent md:hidden"
+            className="flex h-9 w-9 items-center justify-center border border-line text-ink transition-colors hover:border-accent hover:text-accent lg:hidden"
           >
             <div className="flex flex-col items-center justify-center gap-1.5">
               <span
@@ -150,7 +143,7 @@ export default function Navbar() {
             animate={{ opacity: 1, height: "100vh" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed inset-x-0 top-[65px] z-40 flex flex-col justify-between overflow-y-auto border-t border-line bg-base/95 px-6 py-8 backdrop-blur-2xl md:hidden"
+            className="fixed inset-x-0 top-[65px] z-40 flex flex-col justify-between overflow-y-auto border-t border-line bg-base/95 px-6 py-8 backdrop-blur-2xl lg:hidden"
             style={{ height: "calc(100vh - 65px)" }}
           >
             <div className="flex flex-col space-y-2">
@@ -174,7 +167,7 @@ export default function Navbar() {
                         {l.label}
                       </span>
                       <span className="font-mono text-xs text-muted group-hover:text-accent">
-                        {l.num} ↗
+                        {String(index + 1).padStart(2, "0")} ↗
                       </span>
                     </a>
                   ) : (
@@ -187,7 +180,7 @@ export default function Navbar() {
                         {l.label}
                       </span>
                       <span className="font-mono text-xs text-muted group-hover:text-accent">
-                        {l.num} ↗
+                        {String(index + 1).padStart(2, "0")} ↗
                       </span>
                     </Link>
                   )}

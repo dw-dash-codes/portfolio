@@ -1,14 +1,26 @@
 import { profile } from "@/data/content";
 import Reveal from "./Reveal";
 import ContactForm from "./ContactForm";
+import Scramble from "./Scramble";
 
 export default function Contact() {
   return (
-    <section id="contact" className="px-5 py-24 md:px-8">
-      <div className="mx-auto max-w-7xl">
+    <section
+      id="contact"
+      data-shape="ring"
+      data-side="right"
+      data-scale="2"
+      data-dim="0.6"
+      className="relative px-5 py-24 md:px-8"
+    >
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-gradient-to-r from-base/85 via-base/50 to-transparent"
+      />
+      <div className="relative mx-auto max-w-7xl">
         <Reveal>
           <p className="font-mono text-xs uppercase tracking-[0.25em] text-accent">
-            [ 06 ] Contact
+            <Scramble text="[ 07 ] Contact" />
           </p>
         </Reveal>
 
@@ -83,7 +95,7 @@ export default function Contact() {
           </div>
 
           <Reveal delay={0.2}>
-            <div className="border border-line bg-surface p-6 md:p-8">
+            <div className="border border-line bg-surface/95 p-6 md:p-8">
               <h3 className="font-mono text-xs uppercase tracking-widest text-accent mb-6">
                 [ Send a Message ]
               </h3>

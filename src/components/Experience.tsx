@@ -1,79 +1,80 @@
-import { workExperience } from "@/data/content";
-import Reveal from "./Reveal";
+import { designWork, workExperience, type ExperienceItem } from "@/data/content";
+import Chapter from "./Chapter";
+import OptimizedImage from "./OptimizedImage";
+import SectionHeading from "./SectionHeading";
+
+function DesignWork() {
+  return (
+    <ul className="mt-6 grid max-w-md grid-cols-3 gap-3">
+      {designWork.map((piece) => (
+        <li key={piece.image}>
+          <OptimizedImage src={piece.image} alt={piece.title} containerClassName="aspect-square border border-line" />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function Role({ exp }: { exp: ExperienceItem }) {
+  return (
+    <div className="max-w-xl">
+      <p className="font-mono text-sm font-medium text-accent">{exp.period}</p>
+      <h3 className="display mt-3 text-5xl text-ink md:text-6xl [@media(max-height:760px)]:lg:text-5xl">
+        {exp.role}
+      </h3>
+      <p className="mt-3 font-mono font-medium text-ink">{exp.company}</p>
+      {exp.location && <p className="mt-1 font-mono text-xs text-muted">{exp.location}</p>}
+
+      <ul className="mt-5 space-y-3">
+        {exp.points.map((point) => (
+          <li
+            key={point}
+            className="flex items-start gap-3 text-[16px] leading-relaxed text-ink/80 [@media(max-height:760px)]:lg:text-sm"
+          >
+            <span className="mt-2.5 h-1.5 w-1.5 shrink-0 bg-accent" />
+            <span>{point}</span>
+          </li>
+        ))}
+      </ul>
+
+      {exp.tech && (
+        <div className="mt-6 flex flex-wrap gap-2">
+          {exp.tech.map((t) => (
+            <span key={t} className="border border-ink/20 bg-base/50 px-3 py-1 font-mono text-xs text-ink/80">
+              {t}
+            </span>
+          ))}
+        </div>
+      )}
+      {exp.design && designWork.length > 0 && <DesignWork />}
+    </div>
+  );
+}
 
 export default function Experience() {
   return (
-    <section id="experience" className="px-5 py-24 md:px-8">
-      <div className="mx-auto max-w-7xl">
-        <Reveal>
-          <div className="flex items-end justify-between border-b border-line pb-6">
-            <div>
-              <p className="font-mono text-xs uppercase tracking-[0.25em] text-accent">
-                [ 01 ] Experience
-              </p>
-              <h2 className="display mt-3 text-6xl text-ink md:text-8xl">
-                Experience
-              </h2>
-            </div>
-            <span className="hidden font-mono text-xs text-muted md:block">
-              {workExperience.length} professional {workExperience.length === 1 ? "role" : "roles"}
-            </span>
-          </div>
-        </Reveal>
-
-        <div className="mt-6 divide-y divide-line">
-          {workExperience.map((exp, i) => (
-            <Reveal key={i} delay={i * 0.08}>
-              <div className="grid gap-6 py-10 md:grid-cols-[220px_1fr] md:gap-12">
-                <div>
-                  <span className="font-mono text-sm font-medium text-accent">
-                    {exp.period}
-                  </span>
-                  {exp.location && (
-                    <p className="mt-1 font-mono text-xs text-muted">
-                      {exp.location}
-                    </p>
-                  )}
-                </div>
-
-                <div>
-                  <h3 className="text-2xl font-semibold text-ink md:text-3xl">
-                    {exp.role}
-                  </h3>
-                  <p className="mt-1 font-mono font-medium text-accent">
-                    {exp.company}
-                  </p>
-
-                  <ul className="mt-5 space-y-3 text-muted">
-                    {exp.points.map((point, idx) => (
-                      <li
-                        key={idx}
-                        className="flex items-start gap-3 text-base leading-relaxed text-muted"
-                      >
-                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                        <span>{point}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  {exp.tech && exp.tech.length > 0 && (
-                    <div className="mt-6 flex flex-wrap gap-2">
-                      {exp.tech.map((t) => (
-                        <span
-                          key={t}
-                          className="border border-line px-3 py-1 font-mono text-xs text-muted transition-colors hover:border-accent hover:text-accent"
-                        >
-                          {t}
-                        </span>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              </div>
-            </Reveal>
-          ))}
-        </div>
+    <div>
+      <div id="experience" className="px-5 pb-10 pt-24 md:px-8 lg:pb-24">
+        <SectionHeading
+          num="01"
+          label="Experience"
+          title="Experience"
+          aside={`${workExperience.length} professional ${workExperience.length === 1 ? "role" : "roles"}`}
+          className="mx-auto max-w-7xl"
+        />
       </div>
-    </section>
+      {workExperience.map((exp, i) => (
+        <Chapter
+          key={exp.role}
+          shape={exp.design ? "curve" : "code"}
+          text={i % 2 === 0 ? "left" : "right"}
+          index={i}
+          total={workExperience.length}
+          label="The roles"
+        >
+          <Role exp={exp} />
+        </Chapter>
+      ))}
+    </div>
   );
 }
