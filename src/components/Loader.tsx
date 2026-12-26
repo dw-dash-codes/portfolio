@@ -106,7 +106,7 @@ export default function Loader() {
 
   if (phase === "gone") return null;
   return (
-    <div className={`fixed inset-0 z-[90] ${phase === "leaving" ? "pointer-events-none" : "bg-base"}`}>
+    <div data-loader className={`fixed inset-0 z-[90] ${phase === "leaving" ? "pointer-events-none" : "bg-base"}`}>
       <span role="status" className="sr-only">
         Loading
       </span>

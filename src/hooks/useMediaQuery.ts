@@ -7,7 +7,8 @@ export function useMediaQuery(query: string): boolean {
       media.addEventListener("change", notify);
       return () => media.removeEventListener("change", notify);
     },
-    () => window.matchMedia(query).matches
+    () => window.matchMedia(query).matches,
+    () => false // Prerendered pages use the plain, unpinned layout.
   );
 }
 

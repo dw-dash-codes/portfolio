@@ -34,5 +34,6 @@ export const useRevealed = () =>
       listeners.add(notify);
       return () => listeners.delete(notify);
     },
-    () => revealed
+    () => revealed,
+    () => false
   );

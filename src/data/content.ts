@@ -29,7 +29,7 @@ export const profile: Profile = {
     tagline:
         "I build and ship production-ready full-stack applications — from modern React & MERN architectures to scalable ASP.NET Core APIs and cloud deployments.",
     bio: [
-        "I'm a Full Stack Developer and Graphic Designer. I design how a product looks, then build the software that runs it.",
+        "I'm Danish Waheed, a Full Stack Developer and Graphic Designer. I design how a product looks, then build the software that runs it.",
         "I have a solid foundation in Data Structures, Algorithms, and OOP (C#, JavaScript, C++), and I'm currently pursuing a BS in Computer Science while growing as a developer and designer.",
     ],
     crafts: [

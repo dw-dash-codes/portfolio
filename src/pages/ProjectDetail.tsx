@@ -11,6 +11,7 @@ import OptimizedImage from "@/components/OptimizedImage";
 import Reveal from "@/components/Reveal";
 import Scramble from "@/components/Scramble";
 import { scrollToTop } from "@/components/SmoothScroll";
+import NotFound from "./NotFound";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -237,20 +238,7 @@ export default function ProjectDetail() {
     scrollToTop(true);
   }, [slug]);
 
-  if (!project) {
-    return (
-      <div className="flex min-h-screen flex-col items-center justify-center gap-6 px-6 text-center">
-        <h1 className="display text-6xl text-ink">404</h1>
-        <p className="text-muted">That project doesn&apos;t exist.</p>
-        <Link
-          to="/"
-          className="rounded-full border border-accent px-6 py-3 font-mono text-xs uppercase tracking-widest text-accent hover:bg-accent hover:text-[#0c0c0c]"
-        >
-          ← Back home
-        </Link>
-      </div>
-    );
-  }
+  if (!project) return <NotFound />;
 
   const next = projects[(index + 1) % projects.length];
 
