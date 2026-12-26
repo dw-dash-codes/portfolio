@@ -10,20 +10,27 @@ import Cursor from "@/components/Cursor";
 import Loader from "@/components/Loader";
 import World from "@/components/World";
 import { projects } from "@/data/content";
+import { worldReady } from "@/lib/boot";
 
 export default function App() {
   useEffect(() => {
-    // Preload project images during initial load so they display instantly in 0ms
-    projects.forEach((p) => {
-      if (p.image) {
-        const img = new Image();
-        img.src = p.image;
-      }
-      if (p.detailImage) {
-        const img = new Image();
-        img.src = p.detailImage;
+    // Fetch project images ahead of time, but only once the 3D scene has
+    // arrived: on a slow connection they would hold it, and the loader, up.
+    let cancelled = false;
+    void worldReady.then(() => {
+      if (cancelled) return;
+      for (const { image, detailImage } of projects) {
+        for (const src of [image, detailImage]) {
+          if (!src) continue;
+          const img = new Image();
+          img.fetchPriority = "low";
+          img.src = src;
+        }
       }
     });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   return (

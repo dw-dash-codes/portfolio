@@ -18,11 +18,16 @@ interface Rendered {
  */
 function prerender(): Plugin {
   let out = "";
+  let scene = "";
   return {
     name: "prerender",
     apply: "build",
     configResolved(config) {
       out = path.resolve(config.root, config.build.outDir);
+    },
+    generateBundle(_, bundle) {
+      scene = Object.values(bundle).find((file) => file.type === "chunk" && file.name === "createWorld")?.fileName ?? "";
+      if (!scene) this.error("the 3D scene chunk was not found, so it cannot be preloaded");
     },
     closeBundle: {
       sequential: true,
@@ -52,7 +57,8 @@ function prerender(): Plugin {
           await writeFile(
             target,
             template
-              .replace(marker, () => head)
+              // The loader waits for the 3D scene, so ask for it straight away.
+              .replace(marker, () => `${head}\n    <link rel="modulepreload" fetchpriority="low" crossorigin href="/${scene}" />`)
               .replace('<div id="root"></div>', () => `<div id="root">${body}</div>`)
           );
         }
